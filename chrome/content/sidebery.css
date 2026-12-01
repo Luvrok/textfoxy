@@ -36,8 +36,11 @@
     --tabs-border-radius: var(--tf-rounding) !important;
 
     /* sidebery 5.7 dropped --tabs-height: a row is the body padding twice,
-       the title line and the title's paddings, 34px by default. these keep
-       the 35px rows of the toolbars (the body adds 4px of its own) */
+       the title line and the title's paddings, 34px by default, less in the
+       compact density. these keep the 35px rows of the toolbars (the body
+       adds 4px of its own) whatever the density */
+    --tabs-padding: 2px !important;
+    --tabs-title-line-height: 20px !important;
     --tabs-title-padding-top: 3.5px !important;
     --tabs-title-padding-bottom: 3.5px !important;
 
