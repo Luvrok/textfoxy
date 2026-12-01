@@ -35,6 +35,12 @@
     --tabs-inner-gap: calc(var(--tf-margin) / 2) !important;
     --tabs-border-radius: var(--tf-rounding) !important;
 
+    /* sidebery 5.7 dropped --tabs-height: a row is the body padding twice,
+       the title line and the title's paddings, 34px by default. these keep
+       the 35px rows of the toolbars (the body adds 4px of its own) */
+    --tabs-title-padding-top: 3.5px !important;
+    --tabs-title-padding-bottom: 3.5px !important;
+
     /* colors */
     --frame-bg: var(--tf-bg) !important;
     --frame-fg: var(--tf-fg) !important;
@@ -159,8 +165,11 @@
   .PinnedTabsBar .tab-wrapper .Tab {
     width: 100% !important;
 
-    /* as tall as the bar is wide, the ratio of the first run */
-    height: calc((100cqw - var(--tabs-margin)) / 3.6 / var(--m)) !important;
+    /* as tall as the bar is wide, the ratio of the first run; the bar's
+       padding is not part of cqw, and 100vw counted it */
+    height: calc(
+      (100cqw + var(--tabs-margin)) / 3.6 / var(--m)
+    ) !important;
   }
 
   /* full-width titles */
