@@ -1,0 +1,21 @@
+/*    __            __  ____            */
+/*   / /____  _  __/ /_/ __/___  _  __  */
+/*  / __/ _ \| |/_/ __/ /_/ __ \| |/_/  */
+/* / /_/  __/>  </ /_/ __/ /_/ />  <    */
+/* \__/\___/_/|_|\__/_/  \____/_/|_|    */
+
+/* an app window: one page, the page is the whole window. librewolf-app
+   (the app-window add-on) opens it as a firefox popup window, which has no
+   tabs, no toolbar and no sidebar on its own; the theme's frame around the
+   page is the only thing left to drop */
+#main-window[web-extension-popup-window="true"] {
+  #tabbrowser-tabbox {
+    margin: 0 !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  #tabbrowser-tabbox::before {
+    display: none !important;
+  }
+}
